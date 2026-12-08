@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatih | Profil</title>
+<meta name="description" content="Profil Fatih. Hubungi atau gabung lewat formulir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef0f8;
+    --ink: #12142b;
+    --muted: #55598a;
+    --accent: #3340f5;
+    --accent-dark: #2530c9;
+    --soft: #d9defb;
+    --card: #ffffff;
+    --ok: #0f7a4d;
+    --err: #b3261e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero { padding: 40px 0 36px; }
+  .photo {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 28px;
+    border-radius: 140px 140px 24px 24px;
+    background: var(--soft);
+    overflow: hidden;
+    position: relative;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .fallback {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800; font-size: 5rem; color: var(--accent);
+  }
+  .photo.no-img .fallback { display: flex; }
+  .photo.no-img img { display: none; }
+
+  h1 {
+    font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.4rem, 18vw, 5.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .tagline { color: var(--muted); font-size: 1.05rem; max-width: 34ch; margin-bottom: 24px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 24px;
+    border-radius: 999px; border: 2px solid var(--accent);
+    font: 700 1rem "DM Sans", sans-serif;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s, color .15s, transform .1s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: var(--soft); }
+  .btn:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--ink); outline-offset: 2px;
+  }
+  .btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+  /* Form */
+  .contact { padding: 8px 0 56px; }
+  .panel {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 0 0 2px var(--soft);
+  }
+  h2 {
+    font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .panel p.lead { color: var(--muted); margin-bottom: 22px; }
+  label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+  .field { margin-bottom: 18px; }
+  input, textarea {
+    width: 100%;
+    font: 400 1rem "DM Sans", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+  textarea { min-height: 130px; resize: vertical; }
+  .submit { width: 100%; margin-top: 4px; }
+
+  .status {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 500;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.sending { background: var(--soft); color: var(--ink); }
+  .status.success { background: #dcf3e8; color: var(--ok); }
+  .status.error { background: #fbe4e2; color: var(--err); }
+
+  footer { padding: 0 0 36px; color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--accent); font-weight: 700; }
+
+  @media (min-width: 640px) {
+    .wrap { max-width: 560px; }
+    .hero { padding-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="photo" id="photo">
+      <img src="foto.jpg" alt="Foto Fatih" id="fotoImg">
+      <span class="fallback" aria-hidden="true">F</span>
+    </div>
+    <h1>Fatih</h1>
+    <p class="tagline">Halo, saya Fatih. Ikuti saya di Instagram atau kirim pesan lewat formulir di bawah.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#kontak" id="btnContact">Contact / Join</a>
+      <a class="btn btn-ghost" href="https://instagram.com/falksyht" target="_blank" rel="noopener">Instagram @falksyht</a>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="panel">
+      <h2>Kirim pesan</h2>
+      <p class="lead">Isi nama, email, dan pesanmu. Kamu akan menerima balasan otomatis di email.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Nama</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit" id="submitBtn" disabled>Kirim pesan</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>Fatih &middot; <a href="https://instagram.com/falksyht" target="_blank" rel="noopener">@falksyht</a></p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // Isi tiga nilai ini dari dashboard EmailJS (langkah 7)
+  const SERVICE_ID  = "ISI_SERVICE_ID";
+  const TEMPLATE_ID = "ISI_TEMPLATE_ID"; // template Contact Us
+  const PUBLIC_KEY  = "ISI_PUBLIC_KEY";
+
+  const form = document.getElementById("contactForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusBox = document.getElementById("status");
+  const btnContact = document.getElementById("btnContact");
+
+  // Foto cadangan jika foto.jpg belum ada
+  document.getElementById("fotoImg").addEventListener("error", function () {
+    document.getElementById("photo").classList.add("no-img");
+  });
+
+  // Tombol Contact / Join: gulir ke formulir dan fokus ke kolom nama
+  btnContact.addEventListener("click", function () {
+    setTimeout(function () { document.getElementById("name").focus({ preventScroll: true }); }, 400);
+  });
+
+  function setStatus(type, text) {
+    statusBox.className = "status show " + type;
+    statusBox.textContent = text;
+  }
+
+  // Tombol kirim aktif jika SDK termuat dan ketiga nilai sudah diisi
+  const sdkReady = typeof emailjs !== "undefined";
+  const configReady = [SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY].every(function (v) {
+    return v && v.indexOf("ISI_") !== 0;
+  });
+
+  if (!sdkReady) {
+    setStatus("error", "EmailJS belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
+  } else if (!configReady) {
+    setStatus("error", "Service ID, Template ID, atau Public Key belum diisi di index.html.");
+  } else {
+    emailjs.init({ publicKey: PUBLIC_KEY });
+    submitBtn.disabled = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    if (!form.checkValidity()) {
+      setStatus("error", "Lengkapi nama, email yang valid, dan pesan terlebih dahulu.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Mengirim...";
+    setStatus("sending", "Mengirim pesan...");
+
+    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form)
+      .then(function () {
+        setStatus("success", "Berhasil terkirim. Cek emailmu untuk balasan otomatis.");
+        form.reset();
+      })
+      .catch(function (err) {
+        const detail = err && err.text ? " (" + err.text + ")" : "";
+        setStatus("error", "Gagal mengirim pesan" + detail + ". Coba lagi sebentar.");
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim pesan";
+      });
+  });
+</script>
+</body>
+</html>
